@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sysslan EventPass - Internship Project</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="logo">Event<span>Pass</span></div>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#booking">Booking</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="auth-buttons" id="authButtons"></div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <p class="hero-tag">LIVE EVENTS | SPORTS | MOVIES</p>
+      <h1 class="hero-title">Book Your<br/><span>Next Experience</span></h1>
+      <p class="hero-sub">Discover the best concerts, sports matches, and blockbuster movies. Get your tickets before they sell out.</p>
+      <div class="hero-buttons">
+        <a href="#events" class="btn-primary">Browse Events</a>
+        <div class="auth-buttons-hero" id="authButtonsHero"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="events-section" id="events">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">UPCOMING</p>
+        <h2 class="section-title">Featured Events</h2>
+      </div>
+
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80" alt="Rock Concert" loading="lazy"/>
+            <span class="card-badge">Music</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Neon Pulse: Rock Night</h3>
+            <div class="card-meta">
+              <span>Date: June 15, 2026</span>
+              <span>Location: Delhi, Jawaharlal Nehru Stadium</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 1,200</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Neon Pulse: Rock Night')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>JN Stadium, Gate 3</div>
+                <div><strong>Time</strong><br/>7:00 PM onwards</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 1,200 per person</div>
+                <div><strong>Genre</strong><br/>Rock / Alternative</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600&q=80" alt="Cricket Match" loading="lazy"/>
+            <span class="card-badge badge-sport">Sports</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">IPL Final 2026</h3>
+            <div class="card-meta">
+              <span>Date: June 25, 2026</span>
+              <span>Location: Mumbai, Wankhede Stadium</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 2,500</span>
+              <button class="btn-book" onclick="bookTicket(this, 'IPL Final 2026')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>Wankhede Stadium</div>
+                <div><strong>Time</strong><br/>3:30 PM (Day/Night)</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 2,500 per person</div>
+                <div><strong>Category</strong><br/>Cricket | T20</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1585647347384-2593bc35786b?w=600&q=80" alt="Movie" loading="lazy"/>
+            <span class="card-badge badge-movie">Movie</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Kalki 2898 AD - Premiere</h3>
+            <div class="card-meta">
+              <span>Date: July 4, 2026</span>
+              <span>Location: Bangalore, PVR Cinemas</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 350</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Kalki 2898 AD - Premiere')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>PVR IMAX, Koramangala</div>
+                <div><strong>Time</strong><br/>6:00 PM and 9:15 PM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 350 per person</div>
+                <div><strong>Language</strong><br/>Hindi / Telugu</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=80" alt="DJ Night" loading="lazy"/>
+            <span class="card-badge">Music</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Sunburn Arena - DJ Night</h3>
+            <div class="card-meta">
+              <span>Date: July 12, 2026</span>
+              <span>Location: Goa, Vagator Beach</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 1,800</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Sunburn Arena - DJ Night')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>Vagator Beach, North Goa</div>
+                <div><strong>Time</strong><br/>8:00 PM - 2:00 AM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 1,800 per person</div>
+                <div><strong>Genre</strong><br/>EDM | Techno</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600&q=80" alt="Football" loading="lazy"/>
+            <span class="card-badge badge-sport">Sports</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">ISL Super Cup Final</h3>
+            <div class="card-meta">
+              <span>Date: August 1, 2026</span>
+              <span>Location: Kolkata, Salt Lake Stadium</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 500</span>
+              <button class="btn-book" onclick="bookTicket(this, 'ISL Super Cup Final')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>Salt Lake Stadium</div>
+                <div><strong>Time</strong><br/>5:00 PM Kickoff</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 500 per person</div>
+                <div><strong>Category</strong><br/>Football | ISL</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=600&q=80" alt="Comedy Show" loading="lazy"/>
+            <span class="card-badge badge-comedy">Comedy</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Kapil Sharma Live Show</h3>
+            <div class="card-meta">
+              <span>Date: August 10, 2026</span>
+              <span>Location: Hyderabad, HICC</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 999</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Kapil Sharma Live Show')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>HICC Novotel, Hyderabad</div>
+                <div><strong>Time</strong><br/>8:00 PM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 999 per person</div>
+                <div><strong>Category</strong><br/>Stand-up | Comedy</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Tech Conference" loading="lazy"/>
+            <span class="card-badge">Tech</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">FutureTech Summit 2026</h3>
+            <div class="card-meta">
+              <span>Date: September 5, 2026</span>
+              <span>Location: Pune, Balewadi Convention Center</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 1,500</span>
+              <button class="btn-book" onclick="bookTicket(this, 'FutureTech Summit 2026')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>Balewadi Convention Center</div>
+                <div><strong>Time</strong><br/>10:00 AM - 6:00 PM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 1,500 per person</div>
+                <div><strong>Category</strong><br/>Technology | Networking</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=600&q=80" alt="Theatre Play" loading="lazy"/>
+            <span class="card-badge badge-movie">Theatre</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Shakespeare Nights Live</h3>
+            <div class="card-meta">
+              <span>Date: September 18, 2026</span>
+              <span>Location: Chennai, Music Academy Hall</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 850</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Shakespeare Nights Live')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>Music Academy Hall</div>
+                <div><strong>Time</strong><br/>7:30 PM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 850 per person</div>
+                <div><strong>Category</strong><br/>Drama | Theatre</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Food Festival" loading="lazy"/>
+            <span class="card-badge badge-food">Food Fest</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Street Food Carnival</h3>
+            <div class="card-meta">
+              <span>Date: October 2, 2026</span>
+              <span>Location: Ahmedabad, Riverfront Ground</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 400</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Street Food Carnival')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>Sabarmati Riverfront Ground</div>
+                <div><strong>Time</strong><br/>4:00 PM - 11:00 PM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 400 per person</div>
+                <div><strong>Category</strong><br/>Food | Live Music</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80" alt="Workshop" loading="lazy"/>
+            <span class="card-badge badge-workshop">Workshop</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Web Development Bootcamp</h3>
+            <div class="card-meta">
+              <span>Date: October 15, 2026</span>
+              <span>Location: Mumbai, WeWork</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 2,000</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Web Development Bootcamp')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>WeWork, BKC</div>
+                <div><strong>Time</strong><br/>9:00 AM - 5:00 PM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 2,000 per person</div>
+                <div><strong>Category</strong><br/>Workshop | Coding</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=600&q=80" alt="Art Exhibition" loading="lazy"/>
+            <span class="card-badge badge-art">Art</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Modern Art Exhibition</h3>
+            <div class="card-meta">
+              <span>Date: October 25, 2026</span>
+              <span>Location: Delhi, National Gallery of Art</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 250</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Modern Art Exhibition')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>National Gallery of Modern Art</div>
+                <div><strong>Time</strong><br/>10:00 AM - 6:00 PM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 250 per person</div>
+                <div><strong>Category</strong><br/>Art | Exhibition</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=600&q=80" alt="Theatre" loading="lazy"/>
+            <span class="card-badge badge-theatre">Theatre</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Hindi Comedy Play</h3>
+            <div class="card-meta">
+              <span>Date: November 5, 2026</span>
+              <span>Location: Pune, Bal Gandharva Rangmandir</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 600</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Hindi Comedy Play')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>Bal Gandharva Rangmandir</div>
+                <div><strong>Time</strong><br/>7:00 PM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 600 per person</div>
+                <div><strong>Category</strong><br/>Theatre | Comedy</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="Yoga" loading="lazy"/>
+            <span class="card-badge badge-wellness">Wellness</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Yoga & Meditation Retreat</h3>
+            <div class="card-meta">
+              <span>Date: November 12, 2026</span>
+              <span>Location: Rishikesh, Ganga Valley</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 3,500</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Yoga & Meditation Retreat')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>Ganga Valley Resort</div>
+                <div><strong>Time</strong><br/>6:00 AM - 8:00 PM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 3,500 per person</div>
+                <div><strong>Category</strong><br/>Wellness | Yoga</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=600&q=80" alt="Photography" loading="lazy"/>
+            <span class="card-badge badge-art">Photography</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Wildlife Photography Exhibition</h3>
+            <div class="card-meta">
+              <span>Date: November 20, 2026</span>
+              <span>Location: Bangalore, Chitrakala Parishath</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 300</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Wildlife Photography Exhibition')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>Chitrakala Parishath</div>
+                <div><strong>Time</strong><br/>10:00 AM - 7:00 PM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 300 per person</div>
+                <div><strong>Category</strong><br/>Art | Photography</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&q=80" alt="Music Festival" loading="lazy"/>
+            <span class="card-badge badge-festival">Festival</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Winter Music Festival</h3>
+            <div class="card-meta">
+              <span>Date: December 10, 2026</span>
+              <span>Location: Pune, Amanora Park Town</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">Rs. 2,500</span>
+              <button class="btn-book" onclick="bookTicket(this, 'Winter Music Festival')">Book Ticket</button>
+            </div>
+            <div class="event-details" style="display:none;">
+              <div class="details-grid">
+                <div><strong>Venue</strong><br/>Amanora Park Town</div>
+                <div><strong>Time</strong><br/>4:00 PM - 12:00 AM</div>
+                <div><strong>Ticket Price</strong><br/>Rs. 2,500 per person</div>
+                <div><strong>Category</strong><br/>Festival | Music</div>
+              </div>
+            </div>
+            <button class="btn-details-toggle" onclick="toggleDetails(this)">View Details v</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking-section" id="booking">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">RESERVE NOW</p>
+        <h2 class="section-title">Book Your Tickets</h2>
+      </div>
+      <div class="form-card">
+        <form id="bookingForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" placeholder="Enter your full name" />
+              <span class="error-msg" id="err-name"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com" />
+              <span class="error-msg" id="err-email"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventSelect">Select Event</label>
+              <select id="eventSelect">
+                <option value="">-- Choose an Event --</option>
+                <option>Neon Pulse: Rock Night</option>
+                <option>IPL Final 2026</option>
+                <option>Kalki 2898 AD - Premiere</option>
+                <option>Sunburn Arena - DJ Night</option>
+                <option>ISL Super Cup Final</option>
+                <option>Kapil Sharma Live Show</option>
+                <option>FutureTech Summit 2026</option>
+                <option>Shakespeare Nights Live</option>
+                <option>Street Food Carnival</option>
+                <option>Web Development Bootcamp</option>
+                <option>Modern Art Exhibition</option>
+                <option>Hindi Comedy Play</option>
+                <option>Yoga & Meditation Retreat</option>
+                <option>Wildlife Photography Exhibition</option>
+                <option>Winter Music Festival</option>
+              </select>
+              <span class="error-msg" id="err-event"></span>
+            </div>
+            <div class="form-group">
+              <label for="ticketCount">Number of Tickets</label>
+              <input type="number" id="ticketCount" placeholder="e.g. 2" min="1" max="10" />
+              <span class="error-msg" id="err-tickets"></span>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">Confirm Booking -></button>
+        </form>
+        <div class="success-msg" id="successMsg" style="display:none;">
+          <div class="success-icon">OK</div>
+          <h3>Booking Confirmed!</h3>
+          <p id="successDetails"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo">Event<span>Pass</span></div>
+        <p>Your one-stop platform for booking<br/>the best events across India.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#booking">Booking</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>Email: info@eventpass.com</p>
+        <p>Web: www.eventpass.com</p>
+        <p>Handle: @eventpass</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright 2026 EventPass - Built as part of Sysslan IT Solutions Internship</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay" style="display:none;"></div>
+
+  <div class="auth-modal" id="authModal" style="display:none;">
+    <div class="modal-header">
+      <h2 id="modalTitle">Login</h2>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="authForm">
+        <div class="form-group">
+          <label for="authName" id="labelName" style="display:none;">Full Name</label>
+          <input type="text" id="authName" placeholder="Enter your full name" style="display:none;" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="Enter your password" required />
+        </div>
+        <span class="auth-error" id="authError"></span>
+        <button type="submit" class="btn-submit" id="authSubmit">Login</button>
+      </form>
+      <p class="auth-switch">
+        <span id="switchText">Don't have an account?</span>
+        <button class="btn-switch" id="btnSwitch">Register</button>
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
